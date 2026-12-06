@@ -3,34 +3,759 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>全球即時寶可夢座標看板</title>
+  <title>全球即時寶可夢座標雷達｜終極版</title>
   <style>
-    :root{--bg-dark:#0f172a;--card-bg:#1e293b;--card-hover:#263349;--text-main:#f8fafc;--text-muted:#94a3b8;--accent-100:#facc15;--accent-90:#38bdf8;--accent-other:#64748b;--btn-primary:#3b82f6;--btn-country:#8b5cf6;--btn-success:#10b981}
-    *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}body{background:var(--bg-dark);color:var(--text-main);padding:20px;line-height:1.5}
-    header{max-width:1100px;margin:0 auto 24px;display:flex;flex-direction:column;gap:14px;padding-bottom:16px;border-bottom:1px solid #334155}.top-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}.title-group h1{font-size:1.4rem;display:flex;align-items:center;gap:8px}.status-badge{font-size:.75rem;background:rgba(16,185,129,.15);color:#34d399;padding:3px 8px;border-radius:999px;border:1px solid rgba(16,185,129,.3)}.count-indicator{font-size:.85rem;color:var(--text-muted)}
-    .search-bar,.controls-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.controls-bar{justify-content:space-between}.input-group{display:flex;align-items:center;background:var(--card-bg);border:1px solid #334155;border-radius:8px;padding:6px 12px;gap:8px;flex:1;min-width:200px}.input-group:focus-within{border-color:var(--btn-primary)}.input-group label{font-size:.85rem;color:var(--text-muted);white-space:nowrap;font-weight:600}.input-group input,.input-group select{background:transparent;border:none;color:var(--text-main);font-size:.9rem;width:100%;outline:none}.input-group select option{background:var(--card-bg);color:var(--text-main)}
-    .reset-btn{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.3);padding:7px 14px;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer}.reset-btn:hover{background:#ef4444;color:#fff}.filter-section{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.filter-label{font-size:.8rem;color:var(--text-muted);font-weight:600}.filter-btn{background:var(--card-bg);color:var(--text-muted);border:1px solid #334155;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.85rem}.filter-btn:hover{color:var(--text-main);border-color:#475569}.iv-btn.active{background:var(--btn-primary);color:#fff;border-color:var(--btn-primary)}.country-btn.active{background:var(--btn-country);color:#fff;border-color:var(--btn-country)}
-    .grid-container{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}.empty-state{grid-column:1/-1;text-align:center;padding:48px 20px;background:var(--card-bg);border-radius:12px;border:1px dashed #334155;color:var(--text-muted)}
-    .poke-card{background:var(--card-bg);border-radius:12px;padding:16px;position:relative;overflow:hidden;border:1px solid #334155;transition:.15s;display:flex;flex-direction:column;justify-content:space-between;gap:12px}.poke-card:hover{background:var(--card-hover);transform:translateY(-2px)}.poke-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent-other)}.poke-card.iv-100::before{background:var(--accent-100)}.poke-card.iv-90::before{background:var(--accent-90)}
-    .card-header{display:flex;justify-content:space-between;align-items:flex-start}.poke-name{font-size:1.2rem;font-weight:800;letter-spacing:.3px}.poke-meta{font-size:.85rem;color:var(--text-muted);margin-top:2px}.iv-badge{font-weight:800;font-size:.9rem;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.08);text-align:right}.iv-100 .iv-badge{color:var(--accent-100);background:rgba(250,204,21,.15)}.iv-90 .iv-badge{color:var(--accent-90);background:rgba(56,189,248,.15)}
-    .stats-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.88rem;background:rgba(15,23,42,.55);padding:8px 12px;border-radius:8px}.cp-highlight{color:#34d399;font-weight:800;font-size:.95rem}.location-text{font-size:.85rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:4px;padding-top:10px;border-top:1px solid rgba(51,65,85,.6)}.timer{font-family:"Courier New",Courier,monospace;font-weight:700;font-size:.95rem;color:#fb7185}.copy-btn{background:rgba(59,130,246,.15);color:#60a5fa;border:1px solid rgba(59,130,246,.4);padding:6px 12px;border-radius:6px;font-size:.85rem;font-weight:600;cursor:pointer}.copy-btn:hover{background:var(--btn-primary);color:#fff}.copy-btn.copied{background:var(--btn-success);border-color:var(--btn-success);color:#fff}
-    @media(max-width:480px){body{padding:14px}.grid-container{grid-template-columns:1fr}.title-group h1{flex-wrap:wrap}}
+    :root {
+      --bg-dark: #0f172a;
+      --card-bg: #1e293b;
+      --card-hover: #263349;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-100: #facc15;
+      --accent-90: #38bdf8;
+      --accent-other: #64748b;
+      --btn-primary: #3b82f6;
+      --btn-country: #8b5cf6;
+      --btn-success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    header {
+      max-width: 1140px;
+      margin: 0 auto 20px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #334155;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .title-group h1 {
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-badge {
+      font-size: 0.75rem;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sound-btn {
+      background-color: var(--card-bg);
+      color: var(--text-muted);
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sound-btn.active {
+      background-color: rgba(250, 204, 21, 0.15);
+      color: var(--accent-100);
+      border-color: rgba(250, 204, 21, 0.4);
+    }
+
+    .count-indicator {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* 跨區冷卻時間提示橫幅 */
+    .cooldown-banner {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cooldown-banner strong {
+      color: #38bdf8;
+    }
+
+    .search-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .input-group {
+      display: flex;
+      align-items: center;
+      background-color: var(--card-bg);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 6px 12px;
+      gap: 8px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .input-group:focus-within {
+      border-color: var(--btn-primary);
+    }
+
+    .input-group label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .input-group input,
+    .input-group select {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      width: 100%;
+      outline: none;
+    }
+
+    .input-group select option {
+      background-color: var(--card-bg);
+      color: var(--text-main);
+    }
+
+    .reset-btn {
+      background-color: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .reset-btn:hover {
+      background-color: #ef4444;
+      color: white;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .filter-section {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .filter-btn {
+      background-color: var(--card-bg);
+      color: var(--text-muted);
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-main);
+      border-color: #475569;
+    }
+
+    .iv-btn.active {
+      background-color: var(--btn-primary);
+      color: #ffffff;
+      border-color: var(--btn-primary);
+    }
+
+    .country-btn.active {
+      background-color: var(--btn-country);
+      color: #ffffff;
+      border-color: var(--btn-country);
+    }
+
+    .grid-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      border: 1px dashed #334155;
+      color: var(--text-muted);
+    }
+
+    .poke-card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #334155;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .poke-card:hover {
+      background-color: var(--card-hover);
+      transform: translateY(-2px);
+    }
+
+    .poke-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background-color: var(--accent-other);
+    }
+
+    .poke-card.iv-100::before {
+      background-color: var(--accent-100);
+    }
+
+    .poke-card.iv-90::before {
+      background-color: var(--accent-90);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .poke-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .poke-sprite {
+      width: 52px;
+      height: 52px;
+      background: rgba(15, 23, 42, 0.65);
+      border-radius: 10px;
+      padding: 2px;
+      object-fit: contain;
+    }
+
+    .poke-name {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .poke-meta {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .iv-badge {
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      white-space: nowrap;
+    }
+
+    .iv-100 .iv-badge {
+      color: var(--accent-100);
+      background: rgba(250, 204, 21, 0.15);
+    }
+
+    .iv-90 .iv-badge {
+      color: var(--accent-90);
+      background: rgba(56, 189, 248, 0.15);
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.86rem;
+      background: rgba(15, 23, 42, 0.55);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .cp-highlight {
+      color: #34d399;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .location-text {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(51, 65, 85, 0.6);
+    }
+
+    .timer {
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fb7185;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .map-link {
+      background-color: rgba(148, 163, 184, 0.12);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .map-link:hover {
+      background-color: #475569;
+      color: white;
+    }
+
+    .copy-btn {
+      background-color: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--btn-primary);
+      color: white;
+    }
+
+    .copy-btn.copied {
+      background-color: var(--btn-success);
+      border-color: var(--btn-success);
+      color: white;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 14px; }
+      .grid-container { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-<header><div class="top-bar"><div class="title-group"><h1>🌍 全球即時座標雷達 <span class="status-badge">● 每 30 秒更新</span></h1></div><div class="count-indicator" id="resultCount">顯示 0 筆座標</div></div>
-<div class="search-bar"><div class="input-group"><label for="nameSearch">🔍 名字：</label><input type="text" id="nameSearch" placeholder="輸入寶可夢名稱（如：快龍、Dragonite）..." /></div><div class="input-group" style="max-width:240px"><label for="minCpFilter">⚡ CP 下限：</label><select id="minCpFilter"><option value="0">不限 CP</option><option value="1000">CP 1000+</option><option value="2000">CP 2000+</option><option value="2500">CP 2500+</option><option value="3000">CP 3000+</option></select></div><button class="reset-btn" id="resetFiltersBtn">重置篩選</button></div>
-<div class="controls-bar"><div class="filter-section"><span class="filter-label">地區：</span><button class="filter-btn country-btn active" data-country="all">全部</button><button class="filter-btn country-btn" data-country="Taiwan">🇹🇼 台灣</button><button class="filter-btn country-btn" data-country="Japan">🇯🇵 日本</button><button class="filter-btn country-btn" data-country="United States">🇺🇸 美國</button></div><div class="filter-section"><span class="filter-label">IV：</span><button class="filter-btn iv-btn active" data-iv="all">全部</button><button class="filter-btn iv-btn" data-iv="90">IV 90+</button><button class="filter-btn iv-btn" data-iv="100">100%</button></div></div></header>
-<main class="grid-container" id="cardGrid"></main>
-<script>
-const now=Date.now();let pokemonData=[
-{id:1,name:"快龍 (Dragonite)",gender:"♂",ivPercent:100,ivDetail:"15/15/15",cp:3245,level:30,location:"Wufeng, Taichung City, Taiwan",coords:"24.061721, 120.699412",expireAt:now+525000},{id:2,name:"烈咬陸鯊 (Garchomp)",gender:"♀",ivPercent:96,ivDetail:"15/14/14",cp:3110,level:28,location:"Mino, Gifu, Japan",coords:"35.543210, 136.912345",expireAt:now+252000},{id:3,name:"班基拉斯 (Tyranitar)",gender:"♂",ivPercent:100,ivDetail:"15/15/15",cp:3502,level:35,location:"Manhattan, New York, United States",coords:"40.758896, -73.985130",expireAt:now+860000},{id:4,name:"巨金怪 (Metagross)",gender:"⚲",ivPercent:100,ivDetail:"15/15/15",cp:2480,level:24,location:"Shibuya, Tokyo, Japan",coords:"35.658034, 139.701636",expireAt:now+376000}
-];let searchName="",minCp=0,currentIvFilter="all",currentCountryFilter="all";const cardGrid=document.getElementById("cardGrid"),resultCount=document.getElementById("resultCount"),nameSearchInput=document.getElementById("nameSearch"),minCpSelect=document.getElementById("minCpFilter");
-function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c])}function formatTimeLeft(e){const d=Math.max(0,Math.floor((Number(e)-Date.now())/1000));return`${Math.floor(d/60)}:${String(d%60).padStart(2,"0")}`}function matchesCountry(s,c){if(c==="all")return true;if(!s)return false;const l=s.toLowerCase();if(c==="United States")return l.includes("united states")||l.endsWith("usa")||l.endsWith("us");return l.includes(c.toLowerCase())}
-function renderCards(){const filtered=pokemonData.filter(p=>{if(Number(p.expireAt)<=Date.now())return false;if(searchName&&!String(p.name||"").toLowerCase().includes(searchName))return false;if(minCp>0&&(Number(p.cp)||0)<minCp)return false;if(currentIvFilter==="100"&&Number(p.ivPercent)!==100)return false;if(currentIvFilter==="90"&&Number(p.ivPercent)<90)return false;return matchesCountry(p.location,currentCountryFilter)});resultCount.textContent=`顯示 ${filtered.length} 筆座標`;if(!filtered.length){cardGrid.innerHTML='<div class="empty-state">找不到符合條件的寶可夢，請放寬名字、CP、IV 或地區篩選條件。</div>';return}cardGrid.innerHTML=filtered.map(p=>{const iv=Number(p.ivPercent)||0,ivClass=iv===100?"iv-100":iv>=90?"iv-90":"",coords=p.coords||`${p.lat??p.latitude??""}, ${p.lon??p.lng??p.longitude??""}`;return`<div class="poke-card ${ivClass}"><div class="card-header"><div><div class="poke-name">${escapeHtml(p.name)} <span style="font-size:.9rem;color:#94a3b8">${escapeHtml(p.gender)}</span></div><div class="poke-meta">Lv.${escapeHtml(p.level)} ｜ IV ${escapeHtml(p.ivDetail)}</div></div><div class="iv-badge">IV ${escapeHtml(iv)}%</div></div><div class="stats-row"><span>CP <span class="cp-highlight">${escapeHtml(p.cp)}</span></span><span style="color:#cbd5e1;font-size:.82rem">${escapeHtml(coords)}</span></div><div class="location-text">📍 ${escapeHtml(p.location)}</div><div class="card-footer"><div class="timer" data-expire="${Number(p.expireAt)}">⏱ ${formatTimeLeft(p.expireAt)}</div><button class="copy-btn" type="button" data-coords="${escapeHtml(coords)}">複製座標</button></div></div>`}).join("")}
-async function copyCoords(b,c){try{await navigator.clipboard.writeText(c);const t=b.textContent;b.textContent="✔ 已複製";b.classList.add("copied");setTimeout(()=>{b.textContent=t;b.classList.remove("copied")},1500)}catch(_){window.prompt("複製失敗，請手動複製：",c)}}nameSearchInput.addEventListener("input",e=>{searchName=e.target.value.trim().toLowerCase();renderCards()});minCpSelect.addEventListener("change",e=>{minCp=Number(e.target.value);renderCards()});document.getElementById("resetFiltersBtn").addEventListener("click",()=>{searchName="";minCp=0;currentIvFilter="all";currentCountryFilter="all";nameSearchInput.value="";minCpSelect.value="0";document.querySelectorAll(".country-btn").forEach(b=>b.classList.toggle("active",b.dataset.country==="all"));document.querySelectorAll(".iv-btn").forEach(b=>b.classList.toggle("active",b.dataset.iv==="all"));renderCards()});
-document.querySelectorAll(".country-btn").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".country-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");currentCountryFilter=b.dataset.country;renderCards()}));document.querySelectorAll(".iv-btn").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".iv-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");currentIvFilter=b.dataset.iv;renderCards()}));cardGrid.addEventListener("click",e=>{const b=e.target.closest(".copy-btn");if(b)copyCoords(b,b.dataset.coords)});setInterval(()=>{let expired=false;document.querySelectorAll(".timer").forEach(t=>{const e=Number(t.dataset.expire);if(e<=Date.now())expired=true;else t.textContent=`⏱ ${formatTimeLeft(e)}`});if(expired)renderCards()},1000);
-async function loadPokemonFromServer(){try{const r=await fetch("/api/pokemon");if(!r.ok)return;const x=await r.json();if(Array.isArray(x.data)){pokemonData=x.data;renderCards()}}catch(_){} }renderCards();loadPokemonFromServer();setInterval(loadPokemonFromServer,30000);
-</script>
+
+  <header>
+    <div class="top-bar">
+      <div class="title-group">
+        <h1>🌍 全球即時座標雷達 <span class="status-badge">● 每 30 秒自動同步</span></h1>
+      </div>
+      <div class="top-actions">
+        <button class="sound-btn" id="soundToggleBtn" type="button">🔕 100% 音效提醒：關</button>
+        <div class="count-indicator" id="resultCount">顯示 0 筆座標</div>
+      </div>
+    </div>
+
+    <!-- 跨區冷卻時間提示橫幅 -->
+    <div class="cooldown-banner" id="cooldownBanner">
+      <span>🧭 <strong>跨區冷卻計算器：</strong>點擊任一「複製座標」後，系統會自動計算與下一個目標的距離及建議冷卻時間。</span>
+      <span id="cooldownStatus">尚未複製座標</span>
+    </div>
+
+    <!-- 名字搜尋與 CP 篩選 -->
+    <div class="search-bar">
+      <div class="input-group">
+        <label for="nameSearch">🔍 名字：</label>
+        <input type="text" id="nameSearch" placeholder="輸入寶可夢名稱（如：快龍、Dragonite）..." />
+      </div>
+
+      <div class="input-group" style="max-width: 240px;">
+        <label for="minCpFilter">⚡ CP 下限：</label>
+        <select id="minCpFilter">
+          <option value="0">不限 CP</option>
+          <option value="1000">CP 1000+</option>
+          <option value="2000">CP 2000+</option>
+          <option value="2500">CP 2500+</option>
+          <option value="3000">CP 3000+</option>
+        </select>
+      </div>
+
+      <button class="reset-btn" id="resetFiltersBtn" type="button">重置篩選</button>
+    </div>
+
+    <!-- 地區與 IV 篩選按鈕組 -->
+    <div class="controls-bar">
+      <div class="filter-section">
+        <span class="filter-label">地區：</span>
+        <button class="filter-btn country-btn active" data-country="all">全部</button>
+        <button class="filter-btn country-btn" data-country="Taiwan">🇹🇼 台灣</button>
+        <button class="filter-btn country-btn" data-country="Japan">🇯🇵 日本</button>
+        <button class="filter-btn country-btn" data-country="United States">🇺🇸 美國</button>
+      </div>
+
+      <div class="filter-section">
+        <span class="filter-label">IV：</span>
+        <button class="filter-btn iv-btn active" data-iv="all">全部</button>
+        <button class="filter-btn iv-btn" data-iv="90">IV 90+</button>
+        <button class="filter-btn iv-btn" data-iv="100">100%</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid-container" id="cardGrid"></main>
+
+  <script>
+    let pokemonData = [];
+    let knownHundredIds = new Set();
+    let soundEnabled = false;
+    let lastCopied = null; // { lat, lon, time, name }
+
+    // 四重篩選狀態
+    let searchName = "";
+    let minCp = 0;
+    let currentIvFilter = "all";
+    let currentCountryFilter = "all";
+
+    const cardGrid = document.getElementById("cardGrid");
+    const resultCount = document.getElementById("resultCount");
+    const nameSearchInput = document.getElementById("nameSearch");
+    const minCpSelect = document.getElementById("minCpFilter");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    const cooldownStatus = document.getElementById("cooldownStatus");
+
+    function escapeHtml(val) {
+      return String(val ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[c]);
+    }
+
+    function formatTimeLeft(expireAt) {
+      const diff = Math.max(0, Math.floor((Number(expireAt) - Date.now()) / 1000));
+      return `${Math.floor(diff / 60)}:${String(diff % 60).padStart(2, "0")}`;
+    }
+
+    function matchesCountry(locationStr, selectedCountry) {
+      if (selectedCountry === "all") return true;
+      if (!locationStr) return false;
+      const locLower = locationStr.toLowerCase();
+      if (selectedCountry === "United States") {
+        return locLower.includes("united states") || locLower.endsWith("usa") || locLower.endsWith("us");
+      }
+      return locLower.includes(selectedCountry.toLowerCase());
+    }
+
+    // Web Audio API 播放清脆提示音（不依賴外部音效檔）
+    function playNotificationTone() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch (_) {}
+    }
+
+    // Haversine 距離計算（公里）與 Pokémon GO 冷卻時間估算
+    function calcDistanceKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function estimateCooldownMinutes(km) {
+      if (km <= 0.5) return 0;
+      if (km <= 1) return 1;
+      if (km <= 5) return 3;
+      if (km <= 10) return 7;
+      if (km <= 25) return 14;
+      if (km <= 50) return 20;
+      if (km <= 100) return 30;
+      if (km <= 250) return 45;
+      if (km <= 500) return 62;
+      if (km <= 1000) return 96;
+      return 120;
+    }
+
+    function renderCards() {
+      const filtered = pokemonData.filter(p => {
+        if (Number(p.expireAt) <= Date.now()) return false;
+        if (searchName && !String(p.name || "").toLowerCase().includes(searchName)) return false;
+        if (minCp > 0 && (Number(p.cp) || 0) < minCp) return false;
+        if (currentIvFilter === "100" && Number(p.ivPercent) !== 100) return false;
+        if (currentIvFilter === "90" && Number(p.ivPercent) < 90) return false;
+        return matchesCountry(p.location, currentCountryFilter);
+      });
+
+      resultCount.textContent = `顯示 ${filtered.length} 筆座標`;
+
+      if (!filtered.length) {
+        cardGrid.innerHTML = `<div class="empty-state">找不到符合條件的寶可夢，請放寬名字、CP、IV 或地區篩選條件。</div>`;
+        return;
+      }
+
+      cardGrid.innerHTML = filtered.map(p => {
+        const iv = Number(p.ivPercent) || 0;
+        const ivClass = iv === 100 ? "iv-100" : iv >= 90 ? "iv-90" : "";
+        const lat = Number(p.lat ?? p.latitude);
+        const lon = Number(p.lon ?? p.lng ?? p.longitude);
+        const coords = p.coords || `${lat}, ${lon}`;
+        const spriteUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${Number(p.pokemonId) || 149}.png`;
+
+        return `
+          <div class="poke-card ${ivClass}">
+            <div class="card-header">
+              <div class="poke-identity">
+                <img class="poke-sprite" src="${spriteUrl}" alt="${escapeHtml(p.name)}" onerror="this.style.display='none'" />
+                <div>
+                  <div class="poke-name">${escapeHtml(p.name)} <span style="font-size:0.9rem;color:#94a3b8">${escapeHtml(p.gender)}</span></div>
+                  <div class="poke-meta">Lv.${escapeHtml(p.level)} ｜ IV ${escapeHtml(p.ivDetail)}</div>
+                </div>
+              </div>
+              <div class="iv-badge">IV ${escapeHtml(iv)}%</div>
+            </div>
+
+            <div class="stats-row">
+              <span>CP <span class="cp-highlight">${escapeHtml(p.cp)}</span></span>
+              <span style="color:#cbd5e1;font-size:0.82rem">${escapeHtml(coords)}</span>
+            </div>
+
+            <div class="location-text">📍 ${escapeHtml(p.location)}</div>
+
+            <div class="card-footer">
+              <div class="timer" data-expire="${Number(p.expireAt)}">⏱ ${formatTimeLeft(p.expireAt)}</div>
+              <div class="btn-group">
+                <a class="map-link" href="https://www.google.com/maps?q=${encodeURIComponent(coords)}" target="_blank" rel="noopener">地圖</a>
+                <button class="copy-btn" type="button" data-coords="${escapeHtml(coords)}" data-lat="${lat}" data-lon="${lon}" data-name="${escapeHtml(p.name)}">複製座標</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function handleCopyClick(btn) {
+      const coords = btn.dataset.coords;
+      const lat = Number(btn.dataset.lat);
+      const lon = Number(btn.dataset.lon);
+      const name = btn.dataset.name;
+
+      try {
+        await navigator.clipboard.writeText(coords);
+        const orig = btn.textContent;
+        btn.textContent = "✔ 已複製";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove("copied");
+        }, 1500);
+      } catch (_) {
+        window.prompt("複製失敗，請手動複製：", coords);
+      }
+
+      // 更新冷卻時間計算器
+      if (Number.isFinite(lat) && Number.isFinite(lon)) {
+        if (lastCopied) {
+          const dist = calcDistanceKm(lastCopied.lat, lastCopied.lon, lat, lon);
+          const cdMins = estimateCooldownMinutes(dist);
+          cooldownStatus.innerHTML = `距上一個目標（${escapeHtml(lastCopied.name)}）約 <strong>${dist.toFixed(1)} km</strong> ｜ 建議冷卻：<strong>${cdMins} 分鐘</strong>`;
+        } else {
+          cooldownStatus.innerHTML = `已記錄起點（${escapeHtml(name)}），下次複製新座標將自動計算冷卻時間`;
+        }
+        lastCopied = { lat, lon, time: Date.now(), name };
+      }
+    }
+
+    // 音效開關
+    soundToggleBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggleBtn.classList.toggle("active", soundEnabled);
+      soundToggleBtn.textContent = soundEnabled ? "🔔 100% 音效提醒：開" : "🔕 100% 音效提醒：關";
+      if (soundEnabled) playNotificationTone();
+    });
+
+    nameSearchInput.addEventListener("input", e => {
+      searchName = e.target.value.trim().toLowerCase();
+      renderCards();
+    });
+
+    minCpSelect.addEventListener("change", e => {
+      minCp = Number(e.target.value);
+      renderCards();
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      searchName = "";
+      minCp = 0;
+      currentIvFilter = "all";
+      currentCountryFilter = "all";
+      nameSearchInput.value = "";
+      minCpSelect.value = "0";
+      document.querySelectorAll(".country-btn").forEach(b => b.classList.toggle("active", b.dataset.country === "all"));
+      document.querySelectorAll(".iv-btn").forEach(b => b.classList.toggle("active", b.dataset.iv === "all"));
+      renderCards();
+    });
+
+    document.querySelectorAll(".country-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".country-btn").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+        currentCountryFilter = btn.dataset.country;
+        renderCards();
+      });
+    });
+
+    document.querySelectorAll(".iv-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".iv-btn").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+        currentIvFilter = btn.dataset.iv;
+        renderCards();
+      });
+    });
+
+    cardGrid.addEventListener("click", e => {
+      const btn = e.target.closest(".copy-btn");
+      if (btn) handleCopyClick(btn);
+    });
+
+    setInterval(() => {
+      let expired = false;
+      document.querySelectorAll(".timer").forEach(t => {
+        const exp = Number(t.dataset.expire);
+        if (exp <= Date.now()) expired = true;
+        else t.textContent = `⏱ ${formatTimeLeft(exp)}`;
+      });
+      if (expired) renderCards();
+    }, 1000);
+
+    async function loadPokemonFromServer() {
+      try {
+        const r = await fetch("/api/pokemon");
+        if (!r.ok) return;
+        const result = await r.json();
+        if (Array.isArray(result.data)) {
+          // 偵測是否有新的 100% IV 座標出現
+          let hasNewHundred = false;
+          for (const item of result.data) {
+            if (Number(item.ivPercent) === 100 && !knownHundredIds.has(item.id)) {
+              if (knownHundredIds.size > 0) hasNewHundred = true;
+              knownHundredIds.add(item.id);
+            }
+          }
+          if (hasNewHundred) playNotificationTone();
+
+          pokemonData = result.data;
+          renderCards();
+        }
+      } catch (_) {}
+    }
+
+    loadPokemonFromServer();
+    setInterval(loadPokemonFromServer, 30 * 1000);
+  </script>
 </body>
 </html>

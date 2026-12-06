@@ -1,3 +1,18 @@
 {
-  "name":"poke-radar","version":"1.0.0","private":true,"description":"全球即時寶可夢座標看板","main":"server.js","scripts":{"start":"node server.js"},"engines":{"node":"18.x"},"dependencies":{"express":"^4.21.2","i18n-iso-countries":"^7.14.0","local-reverse-geocoder":"^0.16.8"}
+  "name": "poke-radar",
+  "version": "2.0.0",
+  "private": true,
+  "description": "全球即時寶可夢座標看板（終極優化版）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "i18n-iso-countries": "^7.14.0",
+    "local-reverse-geocoder": "^0.16.8"
+  }
 }
